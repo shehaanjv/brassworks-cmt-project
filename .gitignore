@@ -1,0 +1,4 @@
+.env
+review_data/
+__pycache__/
+*.pyc
