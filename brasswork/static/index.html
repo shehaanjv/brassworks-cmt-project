@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasswork review</title>
+<style>
+:root{--bg:#f6f5f2;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#dcdad3;--ok:#1b7a3d;--bad:#b3261e;--warn:#9a6700;--ai:#eef3ff;--aib:#9db4ee}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eeede8;--mut:#a09f98;--card:#1f1f1c;--line:#38372f;--ok:#58c17a;--bad:#ff8a80;--warn:#e3b341;--ai:#1b2438;--aib:#3d5aa8}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:17px;margin:0 auto 0 0}
+main{display:grid;grid-template-columns:minmax(320px,430px) 1fr;height:calc(100vh - 53px)}
+@media(max-width:800px){main{grid-template-columns:1fr;height:auto}}
+#list{border-right:1px solid var(--line);overflow:auto}#filters{padding:10px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+button{cursor:pointer}button.primary{background:var(--fg);color:var(--bg)}
+.row{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}.row:hover,.row.sel{background:var(--card)}
+.row small{color:var(--mut)}.pill{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px 2px 0 0;font-size:12px}
+.pill.flag{color:var(--warn);border-color:var(--warn)}.pill.dec{color:var(--ok);border-color:var(--ok)}
+#detail{overflow:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+.card h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:0 0 8px}
+.ai{background:var(--ai);border-color:var(--aib)}.banner{font-weight:600;font-size:13px;margin-bottom:6px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+.pass{color:var(--ok)}.fail{color:var(--bad)}.unclear{color:var(--warn)}dl{display:grid;grid-template-columns:150px 1fr;gap:3px 10px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+blockquote{margin:4px 0;padding-left:10px;border-left:3px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.fulltext{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto}.err{color:var(--bad)}
+</style></head><body>
+<header><h1>Brasswork Makerspace — application review</h1>
+<label>Reviewer <input id="staff" placeholder="your name" size="14"></label>
+<a href="/decisions.csv" download><button>Export decisions.csv</button></a>
+<a href="/decisions_history.csv" download><button>Export history</button></a></header>
+<main><section id="list"><div id="filters">
+<input id="q" placeholder="Search name, id, text…" size="18">
+<select id="fArea"><option value="">All areas</option></select>
+<select id="fDec"><option value="">Any decision</option><option value="none">Undecided</option><option value="book_induction">Book induction</option><option value="ask_more_info">Ask for info</option><option value="decline">Declined</option></select>
+<select id="fFlag"><option value="">Any flag</option><option value="review">Needs close read</option><option value="fail">Has failed rule</option><option value="unclear">Has unclear rule</option></select>
+<select id="fSort"><option value="sub">Submitted (oldest first)</option><option value="flag">Flagged first</option></select>
+<span id="count" style="color:var(--mut);align-self:center"></span></div><div id="rows"></div></section>
+<section id="detail"><p style="color:var(--mut)">Select an application. The AI note is only a draft; you make the decision.</p></section></main>
+<script src="/app.js"></script></body></html>
