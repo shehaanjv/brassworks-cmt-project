@@ -33,6 +33,7 @@ def main(argv=None):
             lat.append(secs)
         runs.append(res)
     n_runs = len(runs)
+    fallbacks = sum(d["drafted_by"] != "llm" for r in runs for d in r) if not offline else 0
     # metrics on every run, then averaged
     def metrics(res):
         tp = fp = fn = exact = 0
@@ -63,6 +64,7 @@ def main(argv=None):
     mode = "offline keyword drafter" if offline else f"model `{cfg['model']}` at `{cfg['base']}`"
     out = [f"# Evaluation{' (' + args.label + ')' if args.label else ''}", "",
            f"- Drafting: {mode}", f"- Samples: {len(samples)}; runs: {n_runs}; generated {time.strftime('%Y-%m-%d %H:%M')}"]
+    out.append(f"- Drafts that fell back to offline because the model call failed: {fallbacks}/{n_runs * len(samples)}")
     if offline:
         out.append("- Note: the offline keyword rules were written while looking at this same sample, so these scores are "
                    "optimistic and are not a held-out test. The unseen-data behaviour is described in DESIGN.md.")

@@ -158,13 +158,12 @@ def llm_config():
             "key": os.environ.get("LLM_API_KEY", "")}
 
 
-def call_llm(cfg, payload, timeout=90, retries=2):
+def call_llm(cfg, payload, timeout=90, retries=4):
     body = {"model": cfg["model"], "temperature": 0,
             "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                          {"role": "user", "content": "<applicant_text>\n" + json.dumps(payload, ensure_ascii=False) + "\n</applicant_text>"}]}
-    headers = {"Content-Type": "application/json"}
-    if cfg["key"]:
-        headers["Authorization"] = "Bearer " + cfg["key"]
+    headers = {"Content-Type": "application/json", "User-Agent": "brasswork/1.0", "Accept": "application/json"}
+    headers["Authorization"] = "Bearer " + cfg["key"]
     last = None
     for attempt in range(retries + 1):
         try:
@@ -173,12 +172,12 @@ def call_llm(cfg, payload, timeout=90, retries=2):
                 data = json.loads(r.read().decode())
             return parse_json_object(data["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}"
+            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}"
             if e.code not in (408, 429, 500, 502, 503, 504):
                 break
         except Exception as e:
             last = f"{type(e).__name__}: {str(e)[:80]}"
-        time.sleep(1.5 * (attempt + 1))
+        time.sleep(8 * (attempt + 1))
     raise RuntimeError(last or "unknown error")
 
 
