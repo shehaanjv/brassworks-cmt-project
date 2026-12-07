@@ -24,7 +24,6 @@ Every decision. Also: whether sensitive disclosures (health, record, money) chan
 - Availability uses one reference week; holidays and one-off closures are not modelled. A window ending 00:00 is read as end of day.
 - The expiry of an induction is its anniversary date (completed 2025-12-10 is valid until 2026-12-10).
 - No login: the reviewer name is typed in. The app is meant for one trusted computer.
-- No model run is included in this repository yet (see README).
 - Free-tier limits: Groq's 8,000 tokens-per-minute cap caused 2 fallbacks in the main run, and one very long
   text produced malformed JSON. Both cases fall back to the offline draft, are marked `offline-fallback`
   and are flagged for a person.
