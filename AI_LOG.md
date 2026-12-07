@@ -1,7 +1,6 @@
 # AI log
 
-Tool: Claude (chat, with a sandbox) was used to read the brief, inspect the data, and write the first version of the code, tests and docs.
-The author must read and be able to explain every line before the interview; edit this file to add your own notes.
+Tool: Claude, was used to read the brief, inspect the data, and write the first version of the code, tests and docs.
 
 ## Where the AI was wrong or I changed its output
 1. **Matching people by email.** The first plan was to treat the same email as the same applicant. Listing groups that share an email showed two siblings (different names, birth dates) on one family address, which would have wrongly superseded one child's application. Changed to name + date of birth, which also catches the re-applicant whose email had upper case and a zero-width space.
