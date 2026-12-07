@@ -36,10 +36,27 @@ python -m brasswork.evaluate --runs 3 --label local --out output/eval_local.md
 `python -m unittest discover -s tests` (includes a fake OpenAI-compatible server in `tests/fake_llm.py`).
 
 ## Model used / bonus
-**Not yet filled in.** The files in `output/` were produced with `--offline` because no model endpoint was available
-when this was prepared. Run the pipeline and evaluation with your endpoint, commit the new `output/`, and write here:
-model name, parameters, quantisation, runtime and version, hardware, seconds per draft, and the comparison of the
-hosted and local `eval.md` numbers.
+## Model used
+Hosted: `openai/gpt-oss-120b` through Groq's OpenAI-compatible API (free tier).
+Settings come from `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`.
+
+Results on `labelled_sample.jsonl` (2 runs, 0 of 60 drafts fell back to offline), from `output/eval.md`:
+- Tags: micro precision 0.907, recall 0.929, F1 0.918; exact match 24/30.
+- needs_review: 4 of 4 caught, 0 false alarms (only 4 positive cases, so this is a small sample).
+- No change in tags or flags between the two runs.
+- Time per draft: mean 3.49 s, median 1.28 s, p95 9.60 s.
+
+The offline drafter scores higher on this sample only because its keywords were tuned on it,
+so that score is not a held-out result.
+
+In the full run (`output/drafts.jsonl`), 202 of 205 drafts came from the model and 3 fell back to
+the offline draft. Two hit the free tier's 8,000 tokens-per-minute limit and one returned
+malformed JSON for a very long text. All three are marked `offline-fallback` and flagged for staff.
+
+Local-model bonus: not done.
+
+## Screen recording
+<paste the link here>
 
 ## Screen recording
 Add the link or file here (max 3 minutes).
