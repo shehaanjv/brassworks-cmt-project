@@ -25,3 +25,9 @@ Every decision. Also: whether sensitive disclosures (health, record, money) chan
 - The expiry of an induction is its anniversary date (completed 2025-12-10 is valid until 2026-12-10).
 - No login: the reviewer name is typed in. The app is meant for one trusted computer.
 - No model run is included in this repository yet (see README).
+- Free-tier limits: Groq's 8,000 tokens-per-minute cap caused 2 fallbacks in the main run, and one very long
+  text produced malformed JSON. Both cases fall back to the offline draft, are marked `offline-fallback`
+  and are flagged for a person.
+- Model drafting is imperfect: on the labelled sample it sometimes adds tags the applicant did not ask for
+  (for example reading a day job as an interest) and missed "fabrication shop" as metalwork. With 30
+  samples and only 4 needing review, the review-flag score is not a reliable estimate.
