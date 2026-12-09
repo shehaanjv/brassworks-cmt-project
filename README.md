@@ -53,10 +53,3 @@ In the full run (`output/drafts.jsonl`), 202 of 205 drafts came from the model a
 the offline draft. Two hit the free tier's 8,000 tokens-per-minute limit and one returned
 malformed JSON for a very long text. All three are marked `offline-fallback` and flagged for staff.
 
-Local-model bonus: not done.
-
-## Screen recording
-<paste the link here>
-
-## Screen recording
-Add the link or file here (max 3 minutes).
